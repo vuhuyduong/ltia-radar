@@ -375,7 +375,7 @@ class CrawlNewsUseCase:
                 "trigger_type": trigger_type,
                 # LLM operational tracking
                 "llm_provider": llm_metrics.get("provider", "Google Gemini"),
-                "llm_model": llm_metrics.get("model_name", "gemini-3.8-flash"),
+                "llm_model": llm_metrics.get("model_name", "gemini-helium"),
                 "llm_key_suffix": ", ".join(llm_metrics.get("key_suffixes", [])) or "N/A",
                 "llm_calls_count": llm_metrics.get("calls_count", 0),
                 "llm_tokens_used": llm_metrics.get("tokens_used", 0),

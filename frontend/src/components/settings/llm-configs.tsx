@@ -46,7 +46,8 @@ interface LLMPrompt {
 }
 
 const POPULAR_MODELS = [
-  { provider: "Google Gemini", model: "gemini-3.8-flash", label: "Gemini 3.8 Flash (Effort High — Mặc định)" },
+  { provider: "Google Gemini", model: "gemini-helium", label: "Gemini Helium (Reasoning Medium — Mặc định)" },
+  { provider: "Google Gemini", model: "gemini-3.8-flash", label: "Gemini 3.8 Flash" },
   { provider: "Google Gemini", model: "gemini-3.5-flash", label: "Gemini 3.5 Flash" },
   { provider: "Google Gemini", model: "gemini-3-flash-preview", label: "Gemini 3 Flash" },
   { provider: "Google Gemini", model: "gemini-2.5-flash", label: "Gemini 2.5 Flash" },
@@ -144,7 +145,7 @@ export default function LLMConfigsPage() {
 
   // Form states (LLM configs)
   const [provider, setProvider] = useState("Google Gemini");
-  const [modelName, setModelName] = useState("gemini-3.8-flash");
+  const [modelName, setModelName] = useState("gemini-helium");
   const [apiKey, setApiKey] = useState("");
   const [description, setDescription] = useState("");
   const [isActive, setIsActive] = useState(true);

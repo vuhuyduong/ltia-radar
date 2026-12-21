@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 class DynamicLLMService(ILLMService):
     """
-    Primary LLM service using Google Gemini (`gemini-3.8-flash`, effort high).
+    Primary LLM service using Google Gemini (`gemini-helium`, reasoning medium).
     Falls back to Groq ONLY if active Groq API keys are actually configured in DB;
     otherwise re-raises the error so the caller does not silently write fake
     default articles to `processed_data`.

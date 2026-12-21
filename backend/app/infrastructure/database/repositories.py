@@ -567,8 +567,8 @@ class LLMConfigRepository:
         # First find a config marked as default
         default_doc = await self.collection.find_one({"is_active": True, "is_default": True})
         if not default_doc:
-            # If none, return any active keys for the default model (e.g. gemini-3.8-flash)
-            cursor = self.collection.find({"is_active": True, "model_name": "gemini-3.8-flash"})
+            # If none, return any active keys for the default model (e.g. gemini-helium)
+            cursor = self.collection.find({"is_active": True, "model_name": "gemini-helium"})
             results = [_serialize_doc(doc) async for doc in cursor]
             if not results:
                 # Fallback to any active model configuration

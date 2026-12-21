@@ -153,7 +153,7 @@ async def get_crawler_logs(
         active_llm_doc = await db.llm_configs.find_one({"is_active": True})
     active_prompt_doc = await db.llm_prompts.find_one({"is_active": True})
 
-    default_model = active_llm_doc.get("model_name", "gemini-3.8-flash") if active_llm_doc else "gemini-3.8-flash"
+    default_model = active_llm_doc.get("model_name", "gemini-helium") if active_llm_doc else "gemini-helium"
     default_provider = active_llm_doc.get("provider", "Google Gemini") if active_llm_doc else "Google Gemini"
     default_key = active_llm_doc.get("api_key", "") if active_llm_doc else ""
     default_key_suffix = f"...{default_key[-4:]}" if len(default_key) >= 4 else "N/A"

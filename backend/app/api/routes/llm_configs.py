@@ -108,7 +108,7 @@ async def test_llm_config(
         raise HTTPException(status_code=404, detail="Configuration not found")
 
     api_key = config.get("api_key")
-    model_name = config.get("model_name") or "gemini-3.8-flash"
+    model_name = config.get("model_name") or "gemini-helium"
 
     if not api_key:
         raise HTTPException(status_code=400, detail="API key is empty")
@@ -128,9 +128,9 @@ async def test_llm_config(
         for idx, m in enumerate(models_to_try[:3]):
             try:
                 cfg = types.GenerateContentConfig(max_output_tokens=256)
-                if m.startswith("gemini-3"):
+                if m.startswith(("gemini-helium", "gemini-4", "gemini-3")):
                     cfg.thinking_config = types.ThinkingConfig(
-                        thinking_level=types.ThinkingLevel.HIGH
+                        thinking_level=types.ThinkingLevel.MEDIUM
                     )
                 response = await client.aio.models.generate_content(
                     model=m,

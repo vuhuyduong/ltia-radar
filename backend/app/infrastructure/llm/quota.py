@@ -39,7 +39,7 @@ from zoneinfo import ZoneInfo
 logger = logging.getLogger(__name__)
 
 _PT = ZoneInfo("America/Los_Angeles")
-_DEFAULT_MODEL = "gemini-3.8-flash"
+_DEFAULT_MODEL = "gemini-helium"
 
 
 class QuotaExhausted(RuntimeError):

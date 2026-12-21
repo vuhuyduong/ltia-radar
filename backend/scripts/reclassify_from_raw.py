@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Reclassify raw_data using the currently active prompt and Gemini 3.8 Flash (effort high).
+Reclassify raw_data using the currently active prompt and Gemini Helium (reasoning medium).
 - Incremental by default: only processes raw_data documents not yet present in processed_data
   (neither as raw_data_id nor inside citations.source_url).
 - Pass `--reset` to delete all existing processed_data first and reprocess everything.

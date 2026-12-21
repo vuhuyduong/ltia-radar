@@ -754,11 +754,11 @@ DEFAULT_ALERT_RULES = [
 DEFAULT_LLM_CONFIGS = [
     {
         "provider": "Google Gemini",
-        "model_name": "gemini-3.8-flash",
+        "model_name": "gemini-helium",
         "api_key": "",  # Set via UI or GEMINI_API_KEY env var after deploy
         "is_active": True,
         "is_default": True,
-        "description": "Google Gemini 3.8 Flash (Effort High)"
+        "description": "Google Gemini Helium (Reasoning Medium)"
     },
     {
         "provider": "Google Gemini",

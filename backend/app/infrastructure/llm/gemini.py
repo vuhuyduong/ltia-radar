@@ -38,10 +38,12 @@ logger = logging.getLogger(__name__)
 # Matches optional language tag after opening fence: ```json\n...\n```
 _FENCE_RE = re.compile(r"^```[a-z]*\n?(.*?)\n?```$", re.DOTALL)
 
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "gemini-helium"
+DEFAULT_THINKING_LEVEL = types.ThinkingLevel.MEDIUM
 
 # Ordered fallback chain across distinct Gemini models (each has its own 20 RPD Free Tier quota)
 FALLBACK_MODELS: list[str] = [
+    "gemini-helium",
     "gemini-3.8-flash",
     "gemini-3-flash-preview",
     "gemini-2.5-flash",
@@ -393,9 +395,9 @@ class GeminiImplementation(ILLMService):
 
     @staticmethod
     def _thinking_config(model: str = DEFAULT_MODEL) -> types.ThinkingConfig | None:
-        """Use HIGH thinking effort on Gemini 3.x models; omit for 2.5 models."""
-        if model.startswith("gemini-3"):
-            return types.ThinkingConfig(thinking_level=types.ThinkingLevel.HIGH)
+        """Use MEDIUM reasoning effort on Gemini Helium / 4.x / 3.x models; omit for 2.5 models."""
+        if model.startswith(("gemini-helium", "gemini-4", "gemini-3")):
+            return types.ThinkingConfig(thinking_level=DEFAULT_THINKING_LEVEL)
         return None
 
     async def _call_single_with_pool(
